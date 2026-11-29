@@ -32,20 +32,65 @@ class SalesService {
     Product product = inventory.getProduct(productId);
     List<CartItem> items = _cart.items;
 
-    for (int index = 0; index < items.length; index++) {
-      CartItem item = items[index];
-      if (item.product.id == productId) {
-        int newQuantity = item.quantity + quantity;
-        _checkStock(product, newQuantity);
-        items[index] = CartItem(product: item.product, quantity: newQuantity);
-        _cart = Cart(items: items);
-        return;
+    int index = -1; // this inedex -1 mean that produt is not found yet
+    for (int i = 0; i < items.length; i++) {
+      // this is loop is searching for the every item that in on the list
+      // For example, Water is at index 0.
+      // If Water is not found, the index remains -1.
+      // If Milk is found, its index is 1.
+      // If Noodles are found, their index is 2.
+
+      if (items[i].product.id == productId) {
+        // Check whether the current product ID matches the product ID we are looking for.
+        // Example:
+        // Product ID P001 = Water.
+        // Find Water at index 0.
+        // Save index = 0.
+
+        index =
+            i; // Save the current position of the product when its ID matches
+        break; // stop searching because we found the product in the cart
       }
     }
 
-    _checkStock(product, quantity);
-    items.add(CartItem(product: product, quantity: quantity));
+    bool productExist = index != -1;
+    // this to check the product is found or not
+    // 1 != -1 means the product is found, true
+    // -1 != -1 means the product is not found, false
+
+    if (productExist) {
+      // if the productExist is true, it mean the product is already in the cart
+      // if the productExist is false, it mean the product is not in the cart yet
+
+      // Example:
+      // + -> Add more products to the cart.
+      // Water increases from 5 to 6 when the customer adds 1 more Water.
+
+      // - -> Remove products from the cart.
+      // Water decreases from 5 to 4 when the customer removes 1 Water.
+      int newQuantity = items[index].quantity + quantity;
+      _checkStock(product, newQuantity);
+      // Check whether the store has enough stock for the customer's purchase.
+      // Example:
+      // Store has 20 Water in stock.
+      // Customer wants to add 3 Water to the cart.
+      // _checkStock(water, 3) checks whether 3 Water are available.
+      // If enough stock is available, the customer can proceed.
+      items[index] = CartItem(product: product, quantity: newQuantity);
+      // Create a new CartItem and add it to the cart.
+      // Example: Add 3 Water to the cart.
+      // Update the cart with the latest items.
+    } else {
+      _checkStock(product, quantity);
+      items.add(CartItem(product: product, quantity: quantity));
+      // If the product does not exist in the cart:
+      // Check whether enough stock is available.
+      // Create a new CartItem.
+      // Add the product to the cart.
+    }
     _cart = Cart(items: items);
+    // Create/update the cart using the latest items list.
+    // Example: The cart now contains 2 Water and 3 Milk.
   }
 
   void updateCartQuantity(String productId, int quantity) {
