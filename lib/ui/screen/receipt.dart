@@ -1,21 +1,38 @@
 import 'package:flutter/material.dart';
 
-class ReceiptScreen extends StatelessWidget {
-  const ReceiptScreen({super.key});
+import '../../model/sale.dart';
+import '../../model/sale_item.dart';
+import '../../shared/widgets/pos_widgets.dart';
 
-  // TODO: Pass Sale (and services for starting a new sale)
+class ReceiptScreen extends StatelessWidget {
+  final Sale sale;
+  final VoidCallback onNewSale;
+
+  const ReceiptScreen({super.key, required this.sale, required this.onNewSale});
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Center(
-        // TODO: Build dark navy Receipt header
-        // TODO: Build receipt paper card with checkmark, receipt ID, and date
-        // TODO: Loop through sale.items and display each item row
-        // TODO: Show total, cash received, and change
-        // TODO: Build bottom "New sale" button
-        child: Text('Receipt'),
-      ),
+    return ListView(
+      padding: const EdgeInsets.all(16),
+      children: [
+        const Text('Receipt'),
+        Text(sale.id),
+        Text(
+          '${sale.completedAt.day}/${sale.completedAt.month}/${sale.completedAt.year}',
+        ),
+        for (SaleItem item in sale.items)
+          ListTile(
+            title: Text(item.productName),
+            subtitle: Text('${item.quantity} x ${money(item.unitPriceCents)}'),
+            trailing: Text(money(item.totalCents)),
+          ),
+        PaymentSummary(
+          total: sale.totalCents,
+          cashReceived: sale.cashReceivedCents,
+          change: sale.changeCents,
+        ),
+        ElevatedButton(onPressed: onNewSale, child: const Text('New sale')),
+      ],
     );
   }
 }
