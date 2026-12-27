@@ -4,14 +4,19 @@ class Cart {
   final List<CartItem> _items = [];
 
   Cart({List<CartItem> items = const []}) {
-    for (CartItem newItem in items) {
-      for (CartItem savedItem in _items) {
-        if (newItem.product.id == savedItem.product.id) {
-          throw Exception('Product cannot appear in two cart lines.');
-        }
-      }
-      _items.add(newItem);
+    for (CartItem item in items) {
+      addItem(item);
     }
+  }
+
+  void addItem(CartItem newItem) {
+    for (CartItem savedItem in _items) {
+      if (newItem.product.id == savedItem.product.id) {
+        throw Exception('Product already exists in the cart.');
+      }
+    }
+
+    _items.add(newItem);
   }
 
   List<CartItem> get items {
@@ -34,11 +39,11 @@ class Cart {
     return count;
   }
 
-  int get totalCents {
-    int total = 0;
+  double get total {
+    double total = 0;
     for (CartItem item in _items) {
-      total = total + item.totalCents;
+      total = total + item.total;
     }
-    return total;
+    return double.parse(total.toStringAsFixed(2));
   }
 }

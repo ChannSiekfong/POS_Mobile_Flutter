@@ -41,6 +41,7 @@ class SalesService {
     }
 
     bool productExist = index != -1;
+
     if (productExist) {
       int newQuantity = items[index].quantity + quantity;
       _checkStock(product, newQuantity);
@@ -74,11 +75,11 @@ class SalesService {
     throw Exception('This product is not in the cart.');
   }
 
-  Sale checkout({required int cashReceivedCents}) {
+  Sale checkout({required double cashReceived}) {
     if (_cart.isEmpty) {
       throw Exception('The cart is empty.');
     }
-    if (cashReceivedCents < _cart.totalCents) {
+    if (!cashReceived.isFinite || cashReceived < _cart.total) {
       throw Exception('The cash received must cover the cart total.');
     }
 
@@ -87,7 +88,7 @@ class SalesService {
       SaleItem receiptItem = SaleItem(
         productId: item.product.id,
         productName: item.product.name,
-        unitPriceCents: item.product.priceCents,
+        unitprice: item.product.price,
         quantity: item.quantity,
       );
       receiptItems.add(receiptItem);
@@ -98,7 +99,7 @@ class SalesService {
       id: saleId,
       completedAt: DateTime.now(),
       items: receiptItems,
-      cashReceivedCents: cashReceivedCents,
+      cashReceived: cashReceived,
     );
 
     inventory.deductStock(_cart);

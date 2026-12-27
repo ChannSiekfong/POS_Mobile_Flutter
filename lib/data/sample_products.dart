@@ -7,7 +7,7 @@ void loadSampleProducts(InventoryService inventory) {
       id: 'BEV-001',
       name: 'Mineral Water',
       category: 'Beverages',
-      priceCents: 75,
+      price: 0.75,
       stockQuantity: 24,
     ),
   );
@@ -16,7 +16,7 @@ void loadSampleProducts(InventoryService inventory) {
       id: 'BEV-002',
       name: 'Coca-Cola',
       category: 'Beverages',
-      priceCents: 125,
+      price: 1.25,
       stockQuantity: 18,
     ),
   );
@@ -25,7 +25,7 @@ void loadSampleProducts(InventoryService inventory) {
       id: 'SNK-001',
       name: 'Potato Chips',
       category: 'Snacks',
-      priceCents: 150,
+      price: 1.50,
       stockQuantity: 12,
     ),
   );
