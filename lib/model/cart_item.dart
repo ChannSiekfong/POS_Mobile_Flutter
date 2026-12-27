@@ -10,7 +10,7 @@ class CartItem {
     }
   }
 
-  int get totalCents {
-    return product.priceCents * quantity;
+  double get total {
+    return double.parse((product.price * quantity).toStringAsFixed(2));
   }
 }

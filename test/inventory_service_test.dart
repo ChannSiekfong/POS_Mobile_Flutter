@@ -8,14 +8,14 @@ Product product({
   String id = 'water',
   String name = 'Mineral Water',
   String category = 'Beverages',
-  int price = 75,
+  double price = 0.75,
   int stock = 24,
 }) {
   return Product(
     id: id,
     name: name,
     category: category,
-    priceCents: price,
+    price: price,
     stockQuantity: stock,
   );
 }
@@ -30,15 +30,15 @@ void main() {
   test('adds a product and finds it by ID', () {
     inventory.addProduct(product());
 
-    expect(inventory.getProduct('water').priceCents, 75);
+    expect(inventory.getProduct('water').price, 0.75);
     expect(inventory.products.length, 1);
   });
 
   test('rejects a duplicate product ID', () {
     inventory.addProduct(product());
 
-    expect(() => inventory.addProduct(product(price: 100)), throwsException);
-    expect(inventory.getProduct('water').priceCents, 75);
+    expect(() => inventory.addProduct(product(price: 1.00)), throwsException);
+    expect(inventory.getProduct('water').price, 0.75);
   });
 
   test('updates an existing product', () {
@@ -48,7 +48,7 @@ void main() {
         id: 'water',
         name: 'Spring Water',
         category: 'Other',
-        priceCents: 100,
+        price: 1.00,
         stockQuantity: 24,
         isAvailable: false,
       ),
@@ -56,7 +56,7 @@ void main() {
 
     Product updated = inventory.getProduct('water');
     expect(updated.name, 'Spring Water');
-    expect(updated.priceCents, 100);
+    expect(updated.price, 1.00);
     expect(updated.isAvailable, false);
   });
 
