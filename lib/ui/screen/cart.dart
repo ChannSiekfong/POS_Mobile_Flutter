@@ -41,8 +41,8 @@ class _CartScreenState extends State<CartScreen> {
     }
   }
 
-  String dollars(int cents) {
-    return '\$${(cents / 100).toStringAsFixed(2)}';
+  String dollars(double amount) {
+    return '\$${amount.toStringAsFixed(2)}';
   }
 
   @override
@@ -67,7 +67,7 @@ class _CartScreenState extends State<CartScreen> {
               for (CartItem item in items)
                 ListTile(
                   title: Text('${item.product.name} x ${item.quantity}'),
-                  subtitle: Text(dollars(item.totalCents)),
+                  subtitle: Text(dollars(item.total)),
                   trailing: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
@@ -87,7 +87,7 @@ class _CartScreenState extends State<CartScreen> {
             ],
           ),
         ),
-        Text('Total: ${dollars(widget.sales.cart.totalCents)}'),
+        Text('Total: ${dollars(widget.sales.cart.total)}'),
         TextButton(
           style: TextButton.styleFrom(foregroundColor: blue),
           onPressed: items.isEmpty ? null : clearCart,

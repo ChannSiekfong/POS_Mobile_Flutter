@@ -27,8 +27,8 @@ class ProductScreen extends StatefulWidget {
 class _ProductScreenState extends State<ProductScreen> {
   String category = 'All';
 
-  String dollars(int cents) {
-    return '\$${(cents / 100).toStringAsFixed(2)}';
+  String dollars(double amount) {
+    return '\$${amount.toStringAsFixed(2)}';
   }
 
   void addProduct(Product product) {
@@ -71,7 +71,7 @@ class _ProductScreenState extends State<ProductScreen> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(dollars(product.priceCents)),
+                Text(dollars(product.price)),
                 IconButton.filledTonal(
                   onPressed: stock > 0 ? () => addProduct(product) : null,
                   icon: const Icon(Icons.add),
@@ -136,7 +136,7 @@ class _ProductScreenState extends State<ProductScreen> {
           ),
 
           Text(
-            '${cart.productCount} products · ${cart.unitCount} units - ${dollars(cart.totalCents)}',
+            '${cart.productCount} products · ${cart.unitCount} units - ${dollars(cart.total)}',
           ),
           FilledButton(
             style: FilledButton.styleFrom(backgroundColor: blue),
