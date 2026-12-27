@@ -59,7 +59,7 @@ class InventoryService {
         id: product.id,
         name: product.name,
         category: product.category,
-        priceCents: product.priceCents,
+        price: product.price,
         stockQuantity: product.stockQuantity - item.quantity,
         isAvailable: product.isAvailable,
       );

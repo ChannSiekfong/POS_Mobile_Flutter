@@ -39,11 +39,11 @@ class Cart {
     return count;
   }
 
-  int get totalCents {
-    int total = 0;
+  double get total {
+    double total = 0;
     for (CartItem item in _items) {
-      total = total + item.totalCents;
+      total = total + item.total;
     }
-    return total;
+    return double.parse(total.toStringAsFixed(2));
   }
 }

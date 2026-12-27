@@ -15,7 +15,7 @@ void main() {
         id: 'water',
         name: 'Mineral Water',
         category: 'Beverages',
-        priceCents: 75,
+        price: 0.75,
         stockQuantity: 2,
       ),
     );
@@ -25,19 +25,19 @@ void main() {
   test('completes a sale and returns the correct change', () {
     sales.addToCart('water');
     sales.updateCartQuantity('water', 2);
-    Sale receipt = sales.checkout(cashReceivedCents: 200);
+    Sale receipt = sales.checkout(cashReceived: 2.00);
 
-    expect(receipt.totalCents, 150);
-    expect(receipt.changeCents, 50);
+    expect(receipt.total, 1.50);
+    expect(receipt.change, 0.50);
     expect(inventory.getProduct('water').stockQuantity, 0);
     expect(sales.cart.isEmpty, true);
     expect(sales.sales.length, 1);
   });
 
-  test('rejects payment one cent below the total', () {
+  test('rejects payment slightly below the total', () {
     sales.addToCart('water', quantity: 2);
 
-    expect(() => sales.checkout(cashReceivedCents: 149), throwsException);
+    expect(() => sales.checkout(cashReceived: 1.49), throwsException);
     expect(inventory.getProduct('water').stockQuantity, 2);
     expect(sales.cart.unitCount, 2);
     expect(sales.sales.length, 0);
@@ -46,15 +46,15 @@ void main() {
   test('rejects checkout when the cart is empty', () {
     sales.addToCart('water');
     sales.updateCartQuantity('water', 0);
-    expect(() => sales.checkout(cashReceivedCents: 200), throwsException);
+    expect(() => sales.checkout(cashReceived: 2.00), throwsException);
     expect(sales.sales.length, 0);
   });
 
   test('accepts exact payment for the last units in stock', () {
     sales.addToCart('water', quantity: 2);
-    Sale receipt = sales.checkout(cashReceivedCents: 150);
+    Sale receipt = sales.checkout(cashReceived: 1.50);
 
-    expect(receipt.changeCents, 0);
+    expect(receipt.change, 0);
     expect(inventory.getProduct('water').stockQuantity, 0);
   });
 }

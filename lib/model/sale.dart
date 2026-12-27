@@ -3,14 +3,14 @@ import 'sale_item.dart';
 class Sale {
   final String id;
   final DateTime completedAt;
-  final int cashReceivedCents;
+  final double cashReceived;
   final List<SaleItem> _items = [];
 
   Sale({
     required this.id,
     required this.completedAt,
     required List<SaleItem> items,
-    required this.cashReceivedCents,
+    required this.cashReceived,
   }) {
     if (id.isEmpty || items.isEmpty) {
       throw Exception('A sale needs an ID and at least one item.');
@@ -18,7 +18,7 @@ class Sale {
     for (SaleItem item in items) {
       _items.add(item);
     }
-    if (cashReceivedCents < totalCents) {
+    if (!cashReceived.isFinite || cashReceived < total) {
       throw Exception('The cash received must cover the total.');
     }
   }
@@ -27,12 +27,12 @@ class Sale {
     return List<SaleItem>.from(_items);
   }
 
-  int get totalCents {
-    int total = 0;
+  double get total {
+    double total = 0;
     for (SaleItem item in _items) {
-      total = total + item.totalCents;
+      total = total + item.total;
     }
-    return total;
+    return double.parse(total.toStringAsFixed(2));
   }
 
   int get unitCount {
@@ -43,7 +43,7 @@ class Sale {
     return count;
   }
 
-  int get changeCents {
-    return cashReceivedCents - totalCents;
+  double get change {
+    return double.parse((cashReceived - total).toStringAsFixed(2));
   }
 }
